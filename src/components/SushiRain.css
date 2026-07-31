@@ -1,0 +1,40 @@
+/* Conteneur global invisible qui prend tout l'écran */
+.sushi-rain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none; /* TRES IMPORTANT : Permet de cliquer à travers les sushis */
+    z-index: 9999;
+}
+
+/* Style de chaque goutte (sushi) */
+.sushi-drop {
+    position: absolute;
+    top: -10vh; /* Commence hors de l'écran en haut */
+    opacity: 0; /* Invisible au début */
+    animation-name: fallSushi;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite; /* Tourne en boucle */
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); /* Petite ombre pour détacher l'image du fond */
+}
+
+/* L'animation de chute et de rotation */
+@keyframes fallSushi {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8; /* Apparaît doucement */
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        /* Tombe jusqu'en bas de l'écran (110vh) et tourne sur lui-même */
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0; /* Disparaît doucement à la fin */
+    }
+}

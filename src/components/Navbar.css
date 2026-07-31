@@ -1,0 +1,171 @@
+/* =========================================================
+   NIGIRI HOUSE — Navbar Pro
+   Palette : Black, White, Soft Beige
+   Ambiance : Luxe, Minimaliste, Épuré
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap');
+
+:root {
+    --nav-bg-light: rgba(255, 255, 255, 0.85); /* Blanc translucide */
+    --nav-bg-dark: rgba(18, 18, 18, 0.85);     /* Noir translucide */
+    --text-main-light: #000000;
+    --text-main-dark: #FFFFFF;
+    --accent-beige: #ef805a;                   /* Beige élégant / Or doux */
+    --transition-smooth: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ---------- Conteneur principal : Floating & Blur ---------- */
+
+.sfy-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: transparent;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+    transition: background var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.dark .sfy-navbar {
+    background: transparent;
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.4);
+}
+
+.sfy-navbar-inner {
+    max-width: 80rem;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 6.5rem;
+    padding: 0 2rem;
+    position: relative; /* Indispensable pour le centrage absolu du texte */
+}
+
+/* ---------- Logo Gauche ---------- */
+
+.sfy-logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    transition: transform var(--transition-smooth);
+}
+
+.sfy-logo-link:hover {
+    transform: translateY(-2px);
+}
+
+.sfy-logo-img {
+    height: 15.8rem;
+    margin-top: 32px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.06));
+}
+
+.dark .sfy-logo-img {
+    filter: drop-shadow(0 4px 6px rgba(255,255,255,0.06));
+}
+
+/* ---------- Actions & Bouton Thème ---------- */
+
+.sfy-actions {
+    display: flex;
+    align-items: center;
+}
+
+.sfy-theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: transparent;
+    color: var(--text-main-light);
+    cursor: pointer;
+    transition: all var(--transition-smooth);
+}
+
+.dark .sfy-theme-toggle {
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-main-dark);
+}
+
+.sfy-theme-toggle:hover {
+    background: var(--accent-beige);
+    border-color: var(--accent-beige);
+    color: #ffffff;
+    transform: rotate(15deg) scale(1.05);
+}
+
+.dark .sfy-theme-toggle:hover {
+    color: #000000;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN (Tablettes & Mobiles)
+   ========================================================= */
+
+/* --- Écrans moyens (Tablettes, petits ordinateurs : < 992px) --- */
+@media (max-width: 992px) {
+    .sfy-navbar-inner {
+        padding: 0 1.5rem;
+        height: 5.5rem;
+    }
+
+    .sfy-logo-img {
+        height: 11rem; /* On commence à réduire le logo */
+        margin-top: 24px;
+    }
+
+    .sfy-wordmark-main {
+        font-size: 2.1rem; /* Ajusté pour Cormorant Garamond sur tablette */
+    }
+}
+
+/* --- Mobiles standards (< 768px) --- */
+@media (max-width: 768px) {
+    .sfy-navbar-inner {
+        padding: 0 1rem;
+        height: 4.5rem; /* Navbar plus fine sur mobile */
+    }
+
+    /* Réduction importante du logo pour ne pas masquer le reste */
+    .sfy-logo-img {
+        height: 11rem;
+        margin-top: 25px;
+    }
+
+    /* Ajustement de la typographie Luxe */
+    .sfy-wordmark {
+        display: none; /* Le texte central est masqué sur mobile pour laisser respirer l'interface */
+    }
+
+    /* Bouton thème plus discret */
+    .sfy-theme-toggle {
+        width: 2.6rem;
+        height: 2.6rem;
+    }
+}
+
+/* --- Très petits écrans (< 480px) --- */
+@media (max-width: 480px) {
+    /* Sur les très petits écrans, on ajuste encore plus pour éviter les chevauchements */
+    .sfy-logo-img {
+        height: 9rem;
+        margin-top: 28px;
+    }
+
+    .sfy-theme-toggle {
+        width: 2.2rem;
+        height: 2.2rem;
+    }
+}
